@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sans Filtre : pour une publicité plus transparente, inclusive et authentique.">
+  <title>Sans Filtre — La beauté sans artifices</title>
+  <style>
+    :root {
+      --ink: #28232d;
+      --muted: #756d78;
+      --cream: #fbf7f1;
+      --paper: #fffdf9;
+      --purple: #7656a5;
+      --purple-dark: #523878;
+      --lilac: #eee6f6;
+      --peach: #f3d8c9;
+      --line: #e9e1e8;
+      --green: #647c68;
+      --shadow: 0 18px 55px rgba(54, 38, 67, .09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(251,247,241,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(233,225,232,.8);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.35rem; font-weight: 850; letter-spacing: -.7px; color: var(--purple-dark); }
+    .logo span { color: var(--peach); }
+    nav { display: flex; align-items: center; gap: 27px; font-size: .92rem; color: #554d59; }
+    nav a:hover { color: var(--purple); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; padding: 12px 21px; font-weight: 700;
+      transition: .2s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .nav-cta, .btn-primary { background: var(--purple); color: white; }
+    .nav-cta:hover, .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+    .btn-outline { border-color: #cdbdde; color: var(--purple-dark); background: transparent; }
+    .btn-outline:hover { background: var(--lilac); }
+    .hero { padding: 92px 0 78px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--purple); font-weight: 750; font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--peach); }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -3px; margin: 19px 0 23px; max-width: 650px; }
+    h1 em { color: var(--purple); font-style: normal; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--muted); font-size: .86rem; }
+    .hero-note strong { color: var(--green); }
+    .visual { min-height: 440px; position: relative; display: grid; place-items: center; }
+    .visual-card {
+      width: min(390px, 90%); min-height: 400px; border-radius: 190px 190px 28px 28px;
+      background: linear-gradient(150deg, #e9d9ed, #f4dfd1 72%, #e9cbbd);
+      position: relative; overflow: hidden; box-shadow: var(--shadow);
+      display: flex; align-items: end; justify-content: center;
+    }
+    .visual-card:before {
+      content: ""; position: absolute; width: 220px; height: 270px; border-radius: 48% 48% 42% 42%;
+      background: #bd8f83; top: 78px; left: 50%; transform: translateX(-50%);
+      box-shadow: inset 18px 0 rgba(255,255,255,.12);
+    }
+    .visual-card:after {
+      content: ""; position: absolute; width: 260px; height: 155px; border-radius: 50% 50% 0 0;
+      background: #7656a5; bottom: -35px; left: 50%; transform: translateX(-50%);
+    }
+    .face-hair { position: absolute; z-index: 2; top: 54px; left: 50%; transform: translateX(-50%); width: 240px; height: 115px; background: #493b3d; border-radius: 55% 55% 35% 35%; }
+    .face-detail { position: absolute; z-index: 3; top: 173px; left: 50%; transform: translateX(-50%); width: 160px; height: 8px; border-top: 2px solid rgba(75,48,50,.55); border-radius: 50%; }
+    .visual-label { position: absolute; z-index: 4; bottom: 26px; left: 50%; transform: translateX(-50%); color: white; font-weight: 800; letter-spacing: 2px; white-space: nowrap; }
+    .floating { position: absolute; z-index: 5; background: var(--paper); padding: 14px 17px; border-radius: 16px; box-shadow: var(--shadow); font-size: .86rem; }
+    .floating b { display: block; color: var(--purple-dark); }
+    .floating.one { top: 62px; right: -5px; transform: rotate(4deg); }
+    .floating.two { bottom: 57px; left: -8px; transform: rotate(-4deg); }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1.4px; line-height: 1.12; margin: 13px 0; }
+    .section-head p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: center; }
+    .quote-panel { background: var(--purple-dark); color: white; padding: 38px; border-radius: 26px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote-panel .quote { font-size: 1.7rem; line-height: 1.3; font-weight: 750; letter-spacing: -.5px; }
+    .quote-panel small { color: #d9cce7; letter-spacing: 1px; text-transform: uppercase; }
+    .about-copy p { color: var(--muted); margin: 0 0 16px; }
+    .about-copy strong { color: var(--purple-dark); }
+    .features { background: #f4edf5; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .feature-card { background: var(--paper); border: 1px solid #eee6ef; border-radius: 22px; padding: 27px; min-height: 275px; box-shadow: 0 8px 28px rgba(54,38,67,.035); }
+    .feature-icon { width: 49px; height: 49px; display: grid; place-items: center; background: var(--lilac); border-radius: 15px; font-size: 1.35rem; margin-bottom: 23px; }
+    .feature-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .feature-card p { color: var(--muted); font-size: .94rem; }
+    .tag { display: inline-block; margin-top: 18px; color: var(--purple); background: #f4eff8; border-radius: 999px; padding: 5px 11px; font-size: .76rem; font-weight: 750; }
+    .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; counter-reset: step; }
+    .step { border-top: 2px solid var(--peach); padding: 20px 12px 0 0; }
+    .step-num { color: var(--purple); font-weight: 850; font-size: .85rem; letter-spacing: 1px; }
+    .step h3 { margin: 9px 0; font-size: 1.16rem; }
+    .step p { color: var(--muted); font-size: .94rem; }
+    .pledge { background: #e9e0ef; }
+    .pledge-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .pledge h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -1px; max-width: 650px; }
+    .pledge p { color: #655b6b; margin-top: 14px; max-width: 610px; }
+    .pledge-mark { flex: 0 0 155px; width: 155px; height: 155px; border: 2px solid var(--purple); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--purple-dark); font-weight: 850; transform: rotate(-10deg); }
+    .contact-box { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 25px; box-shadow: var(--shadow); }
+    .contact-box h2 { font-size: 2rem; line-height: 1.15; margin-bottom: 10px; }
+    .contact-box p { color: var(--muted); max-width: 590px; }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      nav { gap: 13px; font-size: .82rem; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .visual { min-height: 390px; }
+      .cards, .how-grid { grid-template-columns: 1fr; }
+      .pledge-inner { align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      nav { width: 100%; overflow-x: auto; padding-bottom: 3px; white-space: nowrap; }
+      .nav-cta { display: none; }
+      section { padding: 60px 0; }
+      .visual { min-height: 350px; }
+      .visual-card { min-height: 330px; }
+      .floating.one { right: 0; }
+      .floating.two { left: 0; }
+      .pledge-inner, .contact-box { flex-direction: column; align-items: flex-start; }
+      .pledge-mark { align-self: center; }
+      .contact-box { padding: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#accueil">sans<span>.</span>filtre</a>
+      <nav aria-label="Navigation principale">
+        <a href="#concept">Le concept</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#engagement">Nos valeurs</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Découvrir le projet</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Un regard plus vrai sur la publicité</span>
+          <h1>La beauté n'a pas besoin de <em>filtre.</em></h1>
+          <p>Sans Filtre est une initiative qui encourage une publicité plus authentique, transparente et inclusive. Parce qu'une image peut inspirer sans imposer un idéal irréaliste.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#concept">Découvrir Sans Filtre</a>
+            <a class="btn btn-outline" href="#fonctionnalites">Voir les fonctionnalités</a>
+          </div>
+          <div class="hero-note"><strong>✦</strong> Valoriser le réel, la diversité et la transparence.</div>
+        </div>
+        <div class="visual" aria-label="Illustration abstraite d'un portrait naturel">
+          <div class="visual-card">
+            <div class="face-hair"></div>
+            <div class="face-detail"></div>
+            <div class="visual-label">VRAI. DIVERS. TRANSPARENT.</div>
+          </div>
+          <div class="floating one">✦ <b>Plus de transparence</b>Des images expliquées</div>
+          <div class="floating two">♡ <b>Plus d'inclusion</b>Chaque réalité compte</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concept">
+      <div class="container about-grid">
+        <div class="quote-panel">
+          <div class="quote">« Et si la publicité montrait davantage la réalité ? »</div>
+          <small>La vision Sans Filtre</small>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Le concept</span>
+          <div class="section-head" style="margin-bottom:18px">
+            <h2>Changer le regard, pas les personnes.</h2>
+          </div>
+          <p>Les images retouchées et les représentations très standardisées sont fréquentes dans la publicité. Elles peuvent donner une vision limitée de la beauté et de la réalité.</p>
+          <p><strong>Sans Filtre</strong> propose un espace de sensibilisation qui aide les marques et le public à mieux comprendre la place de la retouche, des filtres et des images générées par l'intelligence artificielle dans les campagnes.</p>
+          <p>Notre objectif n'est pas d'interdire la retouche, mais d'encourager son utilisation responsable et une communication plus honnête.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="fonctionnalites">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ce que propose le projet</span>
+          <h2>Trois façons de faire évoluer les campagnes.</h2>
+          <p>Des fonctionnalités pensées pour informer, encourager la transparence et mettre en avant des représentations plus variées.</p>
+        </div>
+        <div class="cards">
+          <article class="feature-card">
+            <div class="feature-icon">◉</div>
+            <h3>Le Miroir des campagnes</h3>
+            <p>Découvrir et comparer, lorsque les deux versions sont disponibles, une image originale et sa version retouchée afin de mieux comprendre les modifications apportées.</p>
+            <span class="tag">Comprendre les retouches</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✓</div>
+            <h3>Le Label Sans Filtre</h3>
+            <p>Une fiche de transparence présente les informations déclarées sur les filtres, les retouches et l'utilisation de visuels générés par IA dans une campagne.</p>
+            <span class="tag">Informer clairement</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">♡</div>
+            <h3>Le Défi Beauté Réelle</h3>
+            <p>Des campagnes participatives invitent les marques et les internautes à partager des messages positifs qui valorisent la diversité et l'authenticité.</p>
+            <span class="tag">Encourager la diversité</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnement">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Une démarche simple</span>
+          <h2>Comment ça marche ?</h2>
+          <p>Sans Filtre accompagne la lecture d'une campagne publicitaire sans prétendre juger la beauté des personnes ni deviner automatiquement toute retouche.</p>
+        </div>
+        <div class="how-grid">
+          <article class="step">
+            <span class="step-num">ÉTAPE 01</span>
+            <h3>Présenter une campagne</h3>
+            <p>La marque transmet son visuel et complète un formulaire avec les informations utiles sur sa création.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">ÉTAPE 02</span>
+            <h3>Analyser et vérifier</h3>
+            <p>Un agent IA peut aider à examiner le visuel et les informations fournies. Les résultats importants nécessitent une vérification humaine.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">ÉTAPE 03</span>
+            <h3>Partager la transparence</h3>
+            <p>Une fiche récapitulative présente les informations disponibles pour aider le public à comprendre la campagne.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pledge" id="engagement">
+      <div class="container pledge-inner">
+        <div>
+          <span class="eyebrow">Nos valeurs</span>
+          <h2>Une publicité plus responsable commence par plus de transparence.</h2>
+          <p>Nous défendons le respect de la diversité, la représentation de différentes réalités, la protection des images et la clarté des informations. Sans classement des apparences : chaque personne mérite le respect.</p>
+        </div>
+        <div class="pledge-mark">BEAUTÉ<br>SANS<br>STANDARD</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Ensemble, faisons évoluer les choses</span>
+            <h2>Et si on changeait<br>la manière de voir ?</h2>
+            <p>Sans Filtre est un projet étudiant autour du marketing digital et de l'intelligence artificielle, avec une ambition : encourager une communication plus authentique.</p>
+          </div>
+          <a class="btn btn-primary" href="#accueil">Retour en haut ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="logo">sans<span>.</span>filtre</span>
+      <span>Projet étudiant · Marketing digital & intelligence artificielle</span>
+      <span>© 2026 Sans Filtre</span>
+    </div>
+  </footer>
+</body>
+</html>
